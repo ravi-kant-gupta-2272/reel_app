@@ -74,7 +74,6 @@ class _ReelItemState extends State<ReelItem> {
     _controller?.setVolume(_isMuted ? 0.0 : 1.0);
   }
 
-  // ✅ Fixed: GestureDetector is now outermost — no overlapping widgets block it
   void _togglePlayPause() {
     if (_controller == null || !_isInitialized) return;
 
@@ -84,11 +83,9 @@ class _ReelItemState extends State<ReelItem> {
       } else {
         _controller!.play();
       }
-      // Show icon flash
       _showPlayPauseIcon = true;
     });
 
-    // Hide icon after 800ms
     Future.delayed(const Duration(milliseconds: 800), () {
       if (mounted) setState(() => _showPlayPauseIcon = false);
     });
@@ -105,13 +102,12 @@ class _ReelItemState extends State<ReelItem> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // ── Video layer ──
         GestureDetector(
           onTap: _togglePlayPause,
           behavior: HitTestBehavior.opaque,
           child: _isInitialized
               ? FittedBox(
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                   child: SizedBox(
                     width: _controller!.value.size.width,
                     height: _controller!.value.size.height,
@@ -122,7 +118,6 @@ class _ReelItemState extends State<ReelItem> {
                   child: CircularProgressIndicator(color: Colors.white)),
         ),
 
-        // ── Gradient overlay ──
         Positioned.fill(
           child: IgnorePointer(
             child: DecoratedBox(
@@ -142,7 +137,6 @@ class _ReelItemState extends State<ReelItem> {
           ),
         ),
 
-        // ── UI Overlay ──
         ReelOverlayUI(
           reel: widget.reel,
           onLike: widget.onLike,
@@ -150,7 +144,6 @@ class _ReelItemState extends State<ReelItem> {
           isMuted: _isMuted,
         ),
 
-        // ── Play/Pause icon flash feedback ──
           if (_showPlayPauseIcon)
             Center(
               child: AnimatedOpacity(
@@ -173,7 +166,6 @@ class _ReelItemState extends State<ReelItem> {
               ),
             ),
 
-        // ── Mute icon flash ──
         if (!_isInitialized)
           const Center(child: CircularProgressIndicator(color: Colors.white)),
       ],

@@ -36,14 +36,12 @@ class _ReelsScreenState extends State<ReelsScreen> {
       body: BlocBuilder<ReelsBloc, ReelsState>(
         builder: (context, state) {
 
-          // Initial loading
           if (state.status == ReelsStatus.loading && state.reels.isEmpty) {
             return const Center(
               child: CircularProgressIndicator(color: Colors.white),
             );
           }
 
-          // Error with no data
           if (state.status == ReelsStatus.failure && state.reels.isEmpty) {
             return Center(
               child: Column(

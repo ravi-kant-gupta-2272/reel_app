@@ -15,7 +15,6 @@ class ReelModel {
     required this.likes,
   });
 
-  // ← from Firestore array map
   factory ReelModel.fromMap(Map<String, dynamic> data) {
     return ReelModel(
       id: data['id'] ?? '',

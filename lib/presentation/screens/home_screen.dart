@@ -22,7 +22,6 @@ class _HomeScreenState extends State<HomeScreen>
   void initState() {
     super.initState();
 
-    // Set full screen immersive
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
     _fadeController = AnimationController(
@@ -53,7 +52,6 @@ class _HomeScreenState extends State<HomeScreen>
       curve: Curves.easeOutCubic,
     ));
 
-    // Staggered entry
     Future.delayed(const Duration(milliseconds: 200), () {
       _fadeController.forward();
       _slideController.forward();
@@ -133,7 +131,6 @@ class _HomeScreenState extends State<HomeScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // const SizedBox(height: 48),
                       const Spacer(),
 
                       // ── Logo / App name ──
@@ -170,7 +167,6 @@ class _HomeScreenState extends State<HomeScreen>
                         ],
                       ),
 
-                      // const Spacer(),
                       const SizedBox(height: 48),
 
                       // ── Headline ──
@@ -240,7 +236,6 @@ class _HomeScreenState extends State<HomeScreen>
   }
 }
 
-// ── Animated gradient background ─────────────────────────────
 class _AnimatedBackground extends StatefulWidget {
   @override
   State<_AnimatedBackground> createState() => _AnimatedBackgroundState();

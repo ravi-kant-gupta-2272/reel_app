@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  // Fetch reels from array inside reels/data document
   Future<List<ReelModel>> fetchReels({
     DocumentSnapshot? lastDocument,
     
@@ -30,7 +29,6 @@ class FirestoreService {
           .map((item) => ReelModel.fromMap(item as Map<String, dynamic>))
           .toList();
 
-      // Manual pagination using lastDocument's id
       if (lastDocument != null) {
         final lastData = lastDocument.data() as Map<String, dynamic>?;
         final lastId = lastData?['id'] as String?;
@@ -45,7 +43,6 @@ class FirestoreService {
         }
       }
 
-      // First page
       return allReels.take(limit).toList();
     } catch (e) {
       debugPrint('FirestoreService error: $e');
@@ -53,7 +50,6 @@ class FirestoreService {
     }
   }
 
-  // Increment likes inside the array item
   Future<void> likesReel(String reelId) async {
     try {
       final docRef = _db.collection('reels').doc('data');

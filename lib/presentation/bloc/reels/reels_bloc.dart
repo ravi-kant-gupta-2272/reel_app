@@ -73,7 +73,6 @@ class ReelsBloc extends Bloc<ReelsEvent, ReelsState> {
     emit(state.copyWith(currentIndex: event.index));
     _preloadAhead(state.reels, event.index);
 
-    // Load more when near the end
     if (event.index >= state.reels.length - 3 && state.hasMore) {
       add(const FetchMoreReels());
     }
@@ -93,9 +92,6 @@ class ReelsBloc extends Bloc<ReelsEvent, ReelsState> {
           username: reel.username,
           caption: reel.caption,
           likes: reel.likes + 1,
-          // avatarUrl: reel.avatarUrl,
-          // songName: reel.songName,
-          // createdAt: reel.createdAt,
         );
       }
       return reel;

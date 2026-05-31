@@ -39,7 +39,6 @@ class _ReelOverlayUIState extends State<ReelOverlayUI> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // ── Bottom-left: username + caption + song ──
         Positioned(
           left: 16,
           bottom: 80,
@@ -62,18 +61,6 @@ class _ReelOverlayUIState extends State<ReelOverlayUI> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              // const SizedBox(height: 8),
-              // Row(
-              //   children: [
-              //     const Icon(Icons.music_note, color: Colors.white, size: 14),
-              //     const SizedBox(width: 4),
-              //     Text(
-              //       widget.reel.songName,
-              //       style:
-              //           const TextStyle(color: Colors.white70, fontSize: 13),
-              //     ),
-              //   ],
-              // ),
             ],
           ),
         ),
@@ -84,19 +71,6 @@ class _ReelOverlayUIState extends State<ReelOverlayUI> {
           bottom: 80,
           child: Column(
             children: [
-              // Avatar
-              // CircleAvatar(
-              //   radius: 24,
-              //   backgroundImage: widget.reel.avatarUrl.isNotEmpty
-              //       ? CachedNetworkImageProvider(widget.reel.avatarUrl)
-              //       : null,
-              //   backgroundColor: Colors.grey,
-              //   child: widget.reel.avatarUrl.isEmpty
-              //       ? const Icon(Icons.person, color: Colors.white)
-              //       : null,
-              // ),
-              // const SizedBox(height: 20),
-
               // Like button
               _ActionButton(
                 icon: _liked ? Icons.favorite : Icons.favorite_border,
