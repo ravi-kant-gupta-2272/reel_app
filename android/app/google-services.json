@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "67950731881",
+    "project_id": "reel-app-task",
+    "storage_bucket": "reel-app-task.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:67950731881:android:18c969cb4755be67e8b8f8",
+        "android_client_info": {
+          "package_name": "com.example.reel_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhkDin80egGuC2qSL9jZdfmlMgIVhlTGw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
